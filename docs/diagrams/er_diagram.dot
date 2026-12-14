@@ -1,0 +1,15 @@
+digraph ER {
+  rankdir=TB; nodesep=0.25; ranksep=0.55; bgcolor="white";
+  node [shape=plain, fontname="Helvetica", fontsize=9];
+  edge [color="#6b7a8f", arrowhead=crow, arrowtail=none, dir=both, arrowsize=0.7];
+  dim_date [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1f3a5f"><font color="white"><b>DIM_DATE</b></font></td></tr><tr><td align="left">PK date_key</td></tr><tr><td align="left">full_date, year, month_num</td></tr><tr><td align="left">year_month, week_start</td></tr><tr><td align="left">wave</td></tr></table>>];
+  dim_state [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1f3a5f"><font color="white"><b>DIM_STATE</b></font></td></tr><tr><td align="left">PK state_code</td></tr><tr><td align="left">state_name, region</td></tr><tr><td align="left">state_type, population</td></tr></table>>];
+  fact [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1f7a6e"><font color="white"><b>FACT_COVID_DAILY</b></font></td></tr><tr><td align="left">PK state_code, date_key</td></tr><tr><td align="left">confirmed/recovered/deceased/other_cum</td></tr><tr><td align="left">tested_cum, new_* (daily)</td></tr><tr><td align="left">flags: filled, adjustment, inconsistent</td></tr><tr><td align="left">active_cum (virtual)</td></tr></table>>];
+  vacc [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1f7a6e"><font color="white"><b>FACT_VACCINATION</b></font></td></tr><tr><td align="left">PK state_code, date_key</td></tr><tr><td align="left">total/first/second_dose_cum</td></tr><tr><td align="left">gender, vaccine brand, new_doses</td></tr></table>>];
+  world [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1f7a6e"><font color="white"><b>FACT_WORLD_WEEKLY</b></font></td></tr><tr><td align="left">PK country, week_end_key</td></tr><tr><td align="left">weekly_cases, weekly_deaths</td></tr></table>>];
+  nat [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#6b7a8f"><font color="white"><b>FACT_INDIA_REPORTED</b></font></td></tr><tr><td align="left">PK date_key</td></tr><tr><td align="left">published national totals</td></tr></table>>];
+  sws [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#b4501b"><font color="white"><b>STATE_WEEK_STATUS</b></font></td></tr><tr><td align="left">PK state_code, week_start_key</td></tr><tr><td align="left">weekly_cases, weekly_tests</td></tr><tr><td align="left">positivity_pct, risk_level, surge_flag</td></tr></table>>];
+  alert [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#b4501b"><font color="white"><b>COVID_ALERT</b></font></td></tr><tr><td align="left">PK alert_id</td></tr><tr><td align="left">state_code, week_start_key</td></tr><tr><td align="left">alert_type, alert_level, message</td></tr></table>>];
+  dim_date -> fact; dim_state -> fact; dim_date -> vacc; dim_state -> vacc; dim_date -> world; dim_date -> nat;
+  dim_state -> sws; dim_date -> sws; dim_state -> alert;
+}

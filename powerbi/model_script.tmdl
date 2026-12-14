@@ -1,0 +1,87 @@
+createOrReplace
+
+	relationship rel_world_week_end
+		fromColumn: fact_world_weekly.week_end_key
+		toColumn: dim_date.date_key
+
+	relationship rel_status_week_start
+		fromColumn: state_week_status.week_start_key
+		toColumn: dim_date.date_key
+
+	ref table fact_covid_daily
+
+		measure Cases = SUM ( fact_covid_daily[new_confirmed] )
+			formatString: #,0
+			displayFolder: 1 Cases and deaths
+
+		measure Deaths = SUM ( fact_covid_daily[new_deceased] )
+			formatString: #,0
+			displayFolder: 1 Cases and deaths
+
+		measure Recovered = SUM ( fact_covid_daily[new_recovered] )
+			formatString: #,0
+			displayFolder: 1 Cases and deaths
+
+		measure 'CFR %' = DIVIDE ( [Deaths], [Cases] )
+			formatString: 0.00%
+			displayFolder: 1 Cases and deaths
+
+		measure 'Active Cases (end of period)' = VAR d = MAX ( dim_date[date_key] ) RETURN CALCULATE ( SUM ( fact_covid_daily[active_cum] ), dim_date[date_key] = d )
+			formatString: #,0
+			displayFolder: 1 Cases and deaths
+
+		measure 'Cases per Million' = DIVIDE ( [Cases], SUM ( dim_state[population] ) ) * 1000000
+			formatString: #,0
+			displayFolder: 1 Cases and deaths
+
+		measure 'Deaths per Million' = DIVIDE ( [Deaths], SUM ( dim_state[population] ) ) * 1000000
+			formatString: #,0.0
+			displayFolder: 1 Cases and deaths
+
+		measure 'Cases 7-day Avg' = VAR d = MAX ( dim_date[full_date] ) RETURN CALCULATE ( [Cases], FILTER ( ALL ( dim_date ), dim_date[full_date] > d - 7 && dim_date[full_date] <= d ) ) / 7
+			formatString: #,0
+			displayFolder: 2 Trend
+
+		measure 'Deaths 7-day Avg' = VAR d = MAX ( dim_date[full_date] ) RETURN CALCULATE ( [Deaths], FILTER ( ALL ( dim_date ), dim_date[full_date] > d - 7 && dim_date[full_date] <= d ) ) / 7
+			formatString: #,0
+			displayFolder: 2 Trend
+
+		measure 'Weekly Tests' = SUM ( state_week_status[weekly_tests] )
+			formatString: #,0
+			displayFolder: 3 Testing and alerts
+
+		measure 'Positivity %' = DIVIDE ( SUMX ( FILTER ( state_week_status, state_week_status[weekly_tests] > 0 ), MAX ( state_week_status[weekly_cases], 0 ) ), SUMX ( FILTER ( state_week_status, state_week_status[weekly_tests] > 0 ), state_week_status[weekly_tests] ) )
+			formatString: 0.00%
+			displayFolder: 3 Testing and alerts
+
+		measure 'HIGH Weeks' = CALCULATE ( COUNTROWS ( state_week_status ), state_week_status[risk_level] = "HIGH" ) + 0
+			formatString: #,0
+			displayFolder: 3 Testing and alerts
+
+		measure 'MODERATE Weeks' = CALCULATE ( COUNTROWS ( state_week_status ), state_week_status[risk_level] = "MODERATE" ) + 0
+			formatString: #,0
+			displayFolder: 3 Testing and alerts
+
+		measure 'Surge Weeks' = CALCULATE ( COUNTROWS ( state_week_status ), state_week_status[surge_flag] = "Y" ) + 0
+			formatString: #,0
+			displayFolder: 3 Testing and alerts
+
+		measure 'Doses Given' = SUM ( fact_vaccination[new_doses] )
+			formatString: #,0
+			displayFolder: 4 Vaccination
+
+		measure 'One Dose % of Population' = VAR d = MAX ( fact_vaccination[date_key] ) RETURN DIVIDE ( CALCULATE ( SUM ( fact_vaccination[first_dose_cum] ), fact_vaccination[date_key] = d ), SUM ( dim_state[population] ) )
+			formatString: 0.00%
+			displayFolder: 4 Vaccination
+
+		measure 'Two Doses % of Population' = VAR d = MAX ( fact_vaccination[date_key] ) RETURN DIVIDE ( CALCULATE ( SUM ( fact_vaccination[second_dose_cum] ), fact_vaccination[date_key] = d ), SUM ( dim_state[population] ) )
+			formatString: 0.00%
+			displayFolder: 4 Vaccination
+
+		measure 'World Weekly Cases' = SUM ( fact_world_weekly[weekly_cases] )
+			formatString: #,0
+			displayFolder: 5 World
+
+		measure 'Deaths per 100 Cases (World data)' = DIVIDE ( SUM ( fact_world_weekly[weekly_deaths] ), SUM ( fact_world_weekly[weekly_cases] ) ) * 100
+			formatString: 0.00
+			displayFolder: 5 World

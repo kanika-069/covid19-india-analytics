@@ -31,6 +31,23 @@ Insights: [reports/eda_insights.md](reports/eda_insights.md) | Notebook: [notebo
 ![Daily cases](reports/charts/01_india_daily_cases.png)
 ![Weekly risk heatmap](reports/charts/05_weekly_risk_heatmap.png)
 
+## Reports and dashboards
+
+| What | Link |
+|---|---|
+| 8-page project report (HCL format) | [docs/pdf/HCL_Project_Report_COVID19.pdf](docs/pdf/HCL_Project_Report_COVID19.pdf) |
+| Complete submission (36 pages: report, data-quality log, all SQL results, tests, code) | [docs/pdf/Project_Submission_Complete.pdf](docs/pdf/Project_Submission_Complete.pdf) |
+| Power BI report (2 pages) as PDF | [powerbi/COVID19_India_PowerBI_Dashboard.pdf](powerbi/COVID19_India_PowerBI_Dashboard.pdf) |
+| Live web dashboard (public, clickable) | https://himanshusingh412.github.io/covid19-india-analytics/ |
+
+The Power BI report **COVID-19 India Dashboard (Kanika Singh)** was built in Power BI Service on the semantic model
+`COVID19_India_Model`, loaded from `powerbi/COVID19_India_PowerBI.xlsx`: 7 relationships and 19 DAX measures
+(`powerbi/model_script.tmdl`), checked with a DAX query against the Oracle results. It lives in a private college
+workspace where publish-to-web is disabled, so the public view is the screenshots, the PDF and the web dashboard.
+
+![Power BI Overview](powerbi/screenshots/01_Overview.png)
+![Power BI Alerts and Vaccination](powerbi/screenshots/02_Alerts_and_Vaccination.png)
+
 ## Data sources
 
 | Source | What | Period |

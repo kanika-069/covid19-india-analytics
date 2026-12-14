@@ -1,0 +1,25 @@
+PASS  risk 5.0000% is LOW
+PASS  risk 5.0001% is MODERATE
+PASS  risk 10.0000% is MODERATE
+PASS  risk 10.0001% is HIGH
+PASS  no tests gives NO_TEST_DATA
+PASS  750 after 500 is a surge (exactly 1.5x)
+PASS  749 after 500 is not a surge
+PASS  499 cases never a surge (minimum 500)
+PASS  first week (no previous week) no surge
+PASS  unknown state raises -20001
+PASS  Tuesday raises -20002
+PASS  week past window raises -20003
+PASS  recovered+deceased > confirmed raises -20011
+PASS  tests below confirmed raises -20012
+PASS  negative confirmed raises -20010
+PASS  Delhi week of 4-Jan-2021 starts LOW
+PASS  correction re-checks the week (Delhi -> HIGH)
+PASS  correction raises a SURGE alert
+PASS  undoing the correction removes the SURGE alert
+PASS  weekly cases = Sunday minus previous Sunday (MH)
+PASS  no test data in Feb-2020 (Kerala)
+PL/SQL scenario tests: 21 passed, 0 failed
+
+
+PL/SQL procedure successfully completed.

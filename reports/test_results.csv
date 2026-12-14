@@ -1,0 +1,35 @@
+group,test,result,detail
+Data quality,every raw state row is in the fact table (raw = reported rows),PASS,"18,182 reported rows"
+Data quality,"complete grid: 37 states x 561 days, no duplicates",PASS,20757
+Data quality,all dates inside 30-Jan-2020 <= date < 13-Aug-2021,PASS,
+Data quality,dim_date is 561 consecutive days,PASS,
+Data quality,daily values add up to the final cumulative for every state (adjustments kept),PASS,
+Data quality,tests are NULL only before a state's first test report,PASS,
+Data quality,recovered + deceased never exceeds confirmed,PASS,
+Data quality,"17 inconsistent source rows flagged, kept as reported",PASS,
+Data quality,no one-day dips left in vaccination; 25 corrected and flagged,PASS,0
+Data quality,vaccination ends 11-Aug-2021 (last published day),PASS,
+Data quality,rejected rows saved with a reason,PASS,145
+Data quality,"world data: 6 locations x 80 Sunday week-ends, last 8-Aug-2021",PASS,
+Data quality,every state has a population; states sum within 1% of the national figure,PASS,"1,332,898,000 vs 1,332,900,000"
+Reconciliation,state totals equal the published national figure on all 533 dates,PASS,533/533
+Reconciliation,KPI confirmed and deaths equal the national row on 12-Aug-2021,PASS,32076986
+Reconciliation,peak day KPI is the maximum of the national daily series,PASS,2021-05-06
+Reconciliation,total doses KPI equals the sum of states on the last day,PASS,519145473
+Reconciliation,wave 2 starts the day after the lowest 7-day average between the peaks,PASS,2021-02-12
+Alert rules (Python mirror of PL/SQL),"positivity boundaries: 5 LOW, 5.0001 MODERATE, 10 MODERATE, 10.0001 HIGH, none NO_TEST_DATA",PASS,
+Alert rules (Python mirror of PL/SQL),"surge boundaries: 750 after 500 yes, 749 no, 499 never, no previous week no",PASS,
+Alert rules (Python mirror of PL/SQL),"36 states x 79 complete weeks = 2,844 state-weeks",PASS,
+Alert rules (Python mirror of PL/SQL),weekly cases add up to Sunday 8-Aug-2021 minus Sunday 2-Feb-2020,PASS,
+Alert rules (Python mirror of PL/SQL),every status matches its positivity,PASS,
+Oracle (PL/SQL vs Python),STATE_WEEK_STATUS equals the Python mirror on every state-week,PASS,2844/2844
+Oracle (PL/SQL vs Python),COVID_ALERT has exactly the alerts the mirror expects,PASS,1215 alerts
+Oracle (PL/SQL vs Python),18 SQL result files written,PASS,18
+Oracle (PL/SQL vs Python),Q14 reconciliation in Oracle: 0 dates different,PASS,
+Oracle (PL/SQL vs Python),Q01 Oracle totals equal the KPIs,PASS,
+Oracle (PL/SQL vs Python),Q13 flags in Oracle equal the clean file,PASS,
+Oracle (PL/SQL vs Python),"PL/SQL scenario script: 21 passed, 0 failed",PASS,PL/SQL procedure successfully completed.
+Files and scripts,8 charts present,PASS,
+Files and scripts,package has CHECK_ALL and errors -20001..-20003; trigger is compound with -20010..-20012,PASS,
+Files and scripts,Power BI workbook has the 6 model tables,PASS,"['dim_date', 'dim_state', 'fact_covid_daily', 'fact_vaccination', 'fact_world_weekly', 'state_week_status']"
+Files and scripts,.env (database passwords) is not tracked by git,PASS,

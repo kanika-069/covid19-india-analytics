@@ -1,0 +1,38 @@
+state_name,state_code,region,state_type,population
+Andaman and Nicobar Islands,AN,East,Union Territory,397000
+Andhra Pradesh,AP,South,State,52221000
+Arunachal Pradesh,AR,North-East,State,1504000
+Assam,AS,North-East,State,34293000
+Bihar,BR,East,State,119520000
+Chandigarh,CH,North,Union Territory,1179000
+Chhattisgarh,CT,Central,State,28724000
+Delhi,DL,North,Union Territory,19814000
+Dadra and Nagar Haveli and Daman and Diu,DN,West,Union Territory,959000
+Goa,GA,West,State,1540000
+Gujarat,GJ,West,State,67936000
+Himachal Pradesh,HP,North,State,7300000
+Haryana,HR,North,State,28672000
+Jharkhand,JH,East,State,37403000
+Jammu and Kashmir,JK,North,Union Territory,13203000
+Karnataka,KA,South,State,65798000
+Kerala,KL,South,State,35125000
+Ladakh,LA,North,Union Territory,293000
+Lakshadweep,LD,South,Union Territory,68000
+Maharashtra,MH,West,State,122153000
+Meghalaya,ML,North-East,State,3224000
+Manipur,MN,North-East,State,3103000
+Madhya Pradesh,MP,Central,State,82232000
+Mizoram,MZ,North-East,State,1192000
+Nagaland,NL,North-East,State,2150000
+Odisha,OR,East,State,43671000
+Punjab,PB,North,State,29859000
+Puducherry,PY,South,Union Territory,1504000
+Rajasthan,RJ,North,State,77264000
+Sikkim,SK,North-East,State,664000
+Telangana,TG,South,State,37220000
+Tamil Nadu,TN,South,State,75695000
+Tripura,TR,North-East,State,3992000
+State Unassigned,UN,Unassigned,Unassigned,
+Uttar Pradesh,UP,North,State,224979000
+Uttarakhand,UT,North,State,11141000
+West Bengal,WB,East,State,96906000

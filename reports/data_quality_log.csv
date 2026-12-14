@@ -1,0 +1,23 @@
+rule,issue,action,rows
+R01,National 'India' rows mixed with state rows,Moved to fact_india_reported,533
+R02,State names not in the official list,Rejected,0
+R03,"Duplicate (date, state) rows","Kept first, rejected the rest",0
+R04,Dates outside 30-Jan-2020 <= date < 13-Aug-2021,Rejected,0
+R05,State-days with no report (gaps and days before first case),"Completed: 0 before first report, previous cumulative carried forward after it",2575
+R07,Missing test counts,NULL before a state's first test figure; last value carried forward after it,3314
+R06,Cumulative went down (confirmed),"Kept as a negative daily value, flagged is_adjustment = Y",36
+R06,Cumulative went down (recovered),"Kept as a negative daily value, flagged is_adjustment = Y",5
+R06,Cumulative went down (deceased),"Kept as a negative daily value, flagged is_adjustment = Y",8
+R06,Cumulative went down (other),"Kept as a negative daily value, flagged is_adjustment = Y",117
+R08,Cumulative tests went down,Flagged test_adjustment = Y; that week gets no positivity,23
+R09,'State Unassigned' cases (not yet allotted to a state),Kept as pseudo-state UN so totals reconcile; 0 after its last report (cases allotted to states),61
+R17,"Source 'other' count negative or larger than the open cases (HP Mar-2020, KL Jun-2020)","Kept as reported (they reconcile with the national total), flagged is_inconsistent = Y",17
+R10,Vaccination dates written DD/MM/YYYY,Parsed with an explicit format,7845
+R11,National 'India' vaccination rows,Separated (state rows are summed instead),212
+R12,Vaccination rows after 12-Aug-2021,Rejected (outside window),109
+R12,Blank vaccination rows after the last published day (12-Aug-2021),Rejected; vaccination series ends 11-Aug-2021,36
+R13,Blank vaccination reports,"Cumulative carried forward, flagged is_filled = Y",0
+R14,Sputnik V blank before roll-out,Set to 0,4501
+R18,"One-day dips in cumulative doses (value falls, then is fully restored the next day; e.g. J&K 10-Aug-2021 -6.59 million)","Replaced by the previous day's cumulative, flagged is_corrected = Y",25
+R15,Vaccination cumulative went down,"Kept as negative daily value, flagged",32
+R16,"World data (WHO via OWID) is weekly: totals posted on Sundays, 0 on other days",Kept the 80 Sunday week-ending rows x 6 locations; dropped the in-between zero rows,2886

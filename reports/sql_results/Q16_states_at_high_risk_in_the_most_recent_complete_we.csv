@@ -1,0 +1,8 @@
+state_name,weekly_cases,weekly_tests,positivity_pct,risk_level,surge_flag
+Manipur,4993,35910,13.9042,HIGH,N
+Kerala,141036,1126436,12.5206,HIGH,N
+Sikkim,1106,9313,11.8759,HIGH,N
+Mizoram,5314,52004,10.2184,HIGH,N
+Meghalaya,3582,37088,9.6581,MODERATE,N
+Nagaland,683,12191,5.6025,MODERATE,N
+Arunachal Pradesh,1810,33709,5.3695,MODERATE,N

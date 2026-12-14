@@ -1,6 +1,6 @@
 file,url,bytes,sha256,downloaded_at
-states.csv,https://raw.githubusercontent.com/covid19india/api/gh-pages/csv/latest/states.csv,910859,5906a18f30e4ef71dfdb50fdf88db7dd540ad9c98bfda5ed63673d4296ef5ecc,2026-12-14T22:46:11
-state_wise.csv,https://raw.githubusercontent.com/covid19india/api/gh-pages/csv/latest/state_wise.csv,5706,5b21e5f805621965537658f28c54ae4af29ad8380dd0759ae76aaf344c0cf07d,2026-12-14T22:46:11
-cowin_vaccine_data_statewise.csv,https://raw.githubusercontent.com/covid19india/api/gh-pages/csv/latest/cowin_vaccine_data_statewise.csv,865662,d7a1eb2028a084c3118b30f1e3ce9c59c51901e773a7ab41f50dbb9d36d14148,2026-12-14T22:46:11
-data.min.json,https://raw.githubusercontent.com/covid19india/api/gh-pages/v4/min/data.min.json,222799,b4b552932b2181d0855a61fcf93525737b7127841990dd24e530a2269bc98169,2026-12-14T22:46:11
-owid_full_data.csv,https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/cases_deaths/full_data.csv,20120449,462d509b1d4d1ffde0a8cabe023da0956f2ed40c8c0f119482390306fff56eba,2026-12-14T22:46:11
+states.csv,https://raw.githubusercontent.com/covid19india/api/gh-pages/csv/latest/states.csv,910859,5906a18f30e4ef71dfdb50fdf88db7dd540ad9c98bfda5ed63673d4296ef5ecc,2026-12-14T22:47:42
+state_wise.csv,https://raw.githubusercontent.com/covid19india/api/gh-pages/csv/latest/state_wise.csv,5706,5b21e5f805621965537658f28c54ae4af29ad8380dd0759ae76aaf344c0cf07d,2026-12-14T22:47:42
+cowin_vaccine_data_statewise.csv,https://raw.githubusercontent.com/covid19india/api/gh-pages/csv/latest/cowin_vaccine_data_statewise.csv,865662,d7a1eb2028a084c3118b30f1e3ce9c59c51901e773a7ab41f50dbb9d36d14148,2026-12-14T22:47:42
+data.min.json,https://raw.githubusercontent.com/covid19india/api/gh-pages/v4/min/data.min.json,222799,b4b552932b2181d0855a61fcf93525737b7127841990dd24e530a2269bc98169,2026-12-14T22:47:42
+owid_full_data.csv,https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/cases_deaths/full_data.csv,20120449,462d509b1d4d1ffde0a8cabe023da0956f2ed40c8c0f119482390306fff56eba,2026-12-14T22:47:42

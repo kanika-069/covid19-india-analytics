@@ -11,3 +11,4 @@ $PY src/04_analysis_charts.py
 $PY src/05_export_powerbi.py
 $PY tests/run_tests.py
 $PY src/06_build_notebook.py
+$PY src/07_build_web_dashboard.py

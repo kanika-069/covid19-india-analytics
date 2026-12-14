@@ -97,7 +97,7 @@ footer{color:var(--muted);font-size:12px;padding-bottom:28px}
 <body>
 <header>
 <h1>COVID-19 India: Pandemic Analytics and Alert Dashboard</h1>
-<div class="sub">Kanika Singh &middot; Roll No. 2500320100606 &middot; ABES Engineering College &middot; Project 15 (Healthcare) &middot;
+<div class="sub">Kanika Singh &middot; Roll No. 2500320100606 &middot; CSE 21 &middot; ABES Engineering College &middot; Project 15 (Healthcare) &middot;
 <a href="https://github.com/himanshusingh412/covid19-india-analytics">GitHub repository</a></div>
 </header>
 <main>

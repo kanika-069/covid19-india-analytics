@@ -6,7 +6,7 @@ from nbconvert.preprocessors import ExecutePreprocessor
 ROOT = Path(__file__).resolve().parents[1]
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = [
-    md("# COVID-19 India: Pandemic Analytics and Alert Dashboard\n**Kanika Singh** | Roll No. 2500320100606 | ABES Engineering College | Project 15 (Healthcare)\n\n"
+    md("# COVID-19 India: Pandemic Analytics and Alert Dashboard\n**Kanika Singh** | Roll No. 2500320100606 | CSE 21 | ABES Engineering College | Project 15 (Healthcare)\n\n"
        "Real public data: covid19india.org archive (state-wise cases, recoveries, deaths, tests; CoWIN vaccination) and WHO weekly "
        "figures via Our World in Data. Study window 30-Jan-2020 to 12-Aug-2021."),
     code("import json, pandas as pd\nfrom pathlib import Path\nfrom IPython.display import Image, display, Markdown\n"

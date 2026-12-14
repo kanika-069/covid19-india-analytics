@@ -3,7 +3,7 @@
 **Live dashboard:** https://himanshusingh412.github.io/covid19-india-analytics/
 
 **Project 15 - Healthcare / Public Health** | B.Tech CSE (2nd year), ABES Engineering College
-**Student:** Kanika Singh | Roll No. 2500320100606
+**Student:** Kanika Singh | Roll No. 2500320100606 | CSE 21
 
 Real public COVID-19 data for every Indian state and union territory, from the first case (30 January 2020)
 to 12 August 2021, is downloaded, cleaned with documented rules, stored in an Oracle star schema, analysed
